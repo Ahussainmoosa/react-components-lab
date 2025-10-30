@@ -1,3 +1,5 @@
+import WeatherForecast from "./components/WeatherForecast/WeatherForecast";
+import "./App.css";
 const weatherForecasts = [
   {
     day: 'Mon',
@@ -36,24 +38,23 @@ const weatherForecasts = [
   },
 ];
 
-
 const App =()=>{
     return(
-        <div>
-            <h1>Local Weather</h1>
-            <section>
-                <div className="weather">
-                    <h2>Day of the Week</h2>
-                    <img src="" alt="" />
-                    <p><span>conditions: </span>current weather conditions</p>
-                    <p><span>time: </span>time of day</p>
-                </div>
-
-            </section>
-        </div>
-        
-
-    );
-}
+      <div>
+       <h1>Local Weather</h1>
+        <section>
+          {weatherForecasts.map((forecast, index) => (
+            <WeatherForecast
+              key={index}
+              day={forecast.day}
+              img={forecast.img}
+              imgAlt={forecast.imgAlt}
+              conditions={forecast.conditions}
+              time={forecast.time}
+            />
+          ))}
+        </section>
+      </div>
+)};
 
 export default App;
